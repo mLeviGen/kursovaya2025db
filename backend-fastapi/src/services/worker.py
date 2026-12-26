@@ -29,7 +29,7 @@ class WorkerService:
     def create_batch(login: str, product_name: str, batch_code: str, qty_kg: float):
         db = DatabaseController()
         return db.execute(
-            "SELECT workers.create_batch(%s, %s, %s) AS batch_id",
+            "SELECT workers.create_batch(%s, %s, %s::numeric) AS batch_id",
             params=[product_name, batch_code, qty_kg],
             executor_username=login,
             fetch_count=1,
@@ -61,7 +61,7 @@ class WorkerService:
     def record_quality_test(login: str, batch_code: str, result: str, ph, moisture_pct, comments):
         db = DatabaseController()
         return db.execute(
-            "SELECT workers.record_quality_test(%s, %s::public.test_result, %s, %s, %s) AS test_id",
+            "SELECT workers.record_quality_test(%s, %s::public.test_result, %s::numeric, %s::numeric, %s) AS test_id",
             params=[batch_code, result, ph, moisture_pct, comments],
             executor_username=login,
             fetch_count=1,
@@ -93,7 +93,7 @@ class WorkerService:
     def upsert_supply(login: str, supplier_name: str, raw_material_name: str, unit: str, cost_numeric: float, lead_time_days: int):
         db = DatabaseController()
         return db.execute(
-            "SELECT workers.upsert_supply(%s, %s, %s, %s, %s) AS supply_id",
+            "SELECT workers.upsert_supply(%s, %s, %s, %s::numeric, %s) AS supply_id",
             params=[supplier_name, raw_material_name, unit, cost_numeric, lead_time_days],
             executor_username=login,
             fetch_count=1,
@@ -104,7 +104,7 @@ class WorkerService:
     def update_supply_terms(login: str, supply_id: int, cost_numeric: float | None, lead_time_days: int | None):
         db = DatabaseController()
         return db.execute(
-            "SELECT workers.update_supply_terms(%s, %s, %s) AS supply_id",
+            "SELECT workers.update_supply_terms(%s, %s::numeric, %s) AS supply_id",
             params=[supply_id, cost_numeric, lead_time_days],
             executor_username=login,
             fetch_count=1,

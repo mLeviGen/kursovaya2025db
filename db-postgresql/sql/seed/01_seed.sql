@@ -1,4 +1,9 @@
 CALL admin.register_user(
+    'admin_olena', 'Pass1234', 'admin@cheese.local', '+380000000004', 
+    'Olena', 'Marchenko', 'admin'
+);
+
+CALL admin.register_user(
     'tech_ivan', 'Pass1234', 'tech@cheese.local', '+380000000001', 
     'Ivan', 'Petrenko', 'technologist'
 );

@@ -113,7 +113,7 @@ BEGIN
                     'product_id', p.id,
                     'product', p.name,
                     'qty', oi.qty,
-                    'price', oi.unit_price
+                    'unit_price', oi.unit_price
                 )
             )
             FILTER (WHERE oi.order_id IS NOT NULL),
