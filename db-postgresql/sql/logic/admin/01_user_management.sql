@@ -18,11 +18,13 @@ BEGIN
         RAISE EXCEPTION 'Unknown role: %', p_user_role;
     END IF;
 
+    -- Существующую роль БД не трогаем: иначе через регистрацию с логином "postgres"
+    -- можно было бы сменить пароль суперпользователя.
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = p_login) THEN
-        EXECUTE FORMAT('ALTER USER %I WITH PASSWORD %L', p_login, p_password);
-    ELSE
-        EXECUTE FORMAT('CREATE USER %I WITH PASSWORD %L', p_login, p_password);
+        RAISE EXCEPTION 'Логин "%" недоступен', p_login;
     END IF;
+
+    EXECUTE FORMAT('CREATE USER %I WITH PASSWORD %L', p_login, p_password);
 
 FOR v_revoke_role, v_grantor_role IN
     SELECT r.rolname, g.rolname
